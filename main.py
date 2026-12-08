@@ -14,12 +14,13 @@ LINE = (
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= 200, "entry line must be 1-200 characters"
     base = os.path.dirname(os.path.abspath(__file__))
     _ = base  # entry lives next to this file; output goes to /output
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "wb") as f:
+        f.write(LINE.encode("utf-8") + b"\n")
 
 
 if __name__ == "__main__":
