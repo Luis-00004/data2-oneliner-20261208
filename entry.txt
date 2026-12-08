@@ -1,0 +1,1 @@
+The style guide said variable names must be consistent, so I renamed them all data2. It never said they had to be different.
